@@ -2,6 +2,7 @@
 
 [ext_resource type="Texture2D" uid="uid://dp1ihs7cn4glo" path="res://activos/tile_suelo.png" id="1_liksh"]
 [ext_resource type="Texture2D" uid="uid://c5rlpq6uy4niv" path="res://activos/tile_pared.png" id="2_sqytu"]
+[ext_resource type="Texture2D" uid="uid://dh1p312gb65cm" path="res://activos/tile_plataforma.png" id="3_sqytu"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_c5cwl"]
 texture = ExtResource("1_liksh")
@@ -15,8 +16,27 @@ texture_region_size = Vector2i(32, 32)
 0:0/0/physics_layer_0/angular_velocity = 1.545
 0:0/0/physics_layer_0/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
 
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_ei7sh"]
+texture = ExtResource("3_sqytu")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_1/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
+[sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_sqytu"]
+resource_name = "tile_borde"
+texture = ExtResource("2_sqytu")
+texture_region_size = Vector2i(32, 32)
+0:0/0 = 0
+0:0/0/physics_layer_2/polygon_0/points = PackedVector2Array(-16, -16, 16, -16, 16, 16, -16, 16)
+
 [resource]
 tile_size = Vector2i(32, 32)
 physics_layer_0/collision_layer = 1
+physics_layer_1/collision_layer = 16
+physics_layer_1/collision_mask = 0
+physics_layer_2/collision_layer = 32
+physics_layer_2/collision_mask = 0
 sources/0 = SubResource("TileSetAtlasSource_c5cwl")
 sources/1 = SubResource("TileSetAtlasSource_u6ejx")
+sources/2 = SubResource("TileSetAtlasSource_ei7sh")
+sources/4 = SubResource("TileSetAtlasSource_sqytu")

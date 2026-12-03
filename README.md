@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.8:** señales de salto, salto del personaje y del seguidor, obstáculo delgado y plataforma que se sube y se baja.
 - **V.0.7:** esferas con objeto que se agregan al inventario con Espacio y no se pueden recoger dos veces.
 - **V.0.6:** estado global (inventario y banderas) e interacción con objetos mediante la tecla Espacio.
 - **V.0.5:** pruebas finales del pasillo de prueba y del seguidor, y corrección de errores del TileSet.
@@ -121,7 +122,7 @@ demake-final-fantasy-xiii-demo/
 | Velocidad al correr | 160 px/s | 5 tiles/s |
 | Distancia del seguidor al jugador | ≈ 80 px | 2,5 |
 | Zona de interacción | 32 × 32 px frente al personaje | 1 |
-| Alcance del salto de las señales | ≈ 64 px | 2 |
+| Alcance del salto de las señales | se configura en cada señal (valor inicial 64 px) | 2 |
 
 - Los valores de zona de interacción y alcance del salto son iniciales y se ajustarán al probar.
 - Modo de estiramiento de la ventana: `canvas_items`.
@@ -138,7 +139,7 @@ demake-final-fantasy-xiii-demo/
 | Total, con paredes | 60 × 14 tiles (1920 × 448 px) |
 
 - Las paredes rodean el suelo por fuera.
-- La mitad 1 tiene 2 obstáculos. La mitad 2 no tiene obstáculos.
+- La mitad 1 tiene un obstáculo normal, una plataforma que se sube y se baja con señales de salto y un obstáculo delgado que se salta. La mitad 2 no tiene obstáculos.
 
 ### Capas de colisión
 
@@ -148,8 +149,10 @@ demake-final-fantasy-xiii-demo/
 | 2 | Jugador |
 | 3 | Seguidor |
 | 4 | Objetos interactivos |
+| 5 | Plataformas (bloquean en el suelo) |
+| 6 | Bordes de plataforma (bloquean encima de una plataforma) |
 
-El jugador y el seguidor solo detectan la capa 1, por lo que no se bloquean entre sí.
+El jugador y el seguidor detectan la capa 1 y, según su altura, la 5 (en el suelo) o la 6 (encima de una plataforma). No se bloquean entre sí.
 La zona de interacción del jugador solo detecta la capa 4.
 
 ### Estado global e interacción
@@ -158,6 +161,12 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `ZonaInteraccion` (hijo del Jugador): área de 32 × 32 px frente al personaje que detecta los objetos interactivos.
 - `Interactable` (`interactuables/interactuable.gd`): script base de los objetos interactivos.
 - Acción del Mapa de entrada (Input Map): `interactuar` (Espacio).
+
+### Saltos y plataformas
+
+- Las señales de salto hacen saltar automáticamente al personaje y al seguidor. Cada señal define la dirección, la distancia y la altura de aterrizaje.
+- Hay dos alturas: 0 (en el suelo) y 1 (encima de una plataforma).
+- Los bordes de las plataformas son invisibles y solo bloquean a quien está encima.
 
 ## Convenciones
 
