@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://cjrbadco8rgt8"]
+
+[ext_resource type="Script" uid="uid://bpjp51bm3jogl" path="res://interactuables/estacion_control/estacion_control.gd" id="1_ak1vt"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abpqg"]
+size = Vector2(24, 24)
+
+[node name="EstacionControl" type="Area2D" unique_id=351547293]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_ak1vt")
+
+[node name="FormaColision" type="CollisionShape2D" parent="." unique_id=257257637]
+shape = SubResource("RectangleShape2D_abpqg")
+
+[node name="MarcadorVisual" type="ColorRect" parent="." unique_id=757904624]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(1, 0.5019608, 0, 1)

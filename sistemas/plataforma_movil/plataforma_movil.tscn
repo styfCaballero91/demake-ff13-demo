@@ -1,0 +1,45 @@
+[gd_scene format=3 uid="uid://v6xo65vhcv2s"]
+
+[ext_resource type="Script" uid="uid://dhyjnq5juyojx" path="res://sistemas/plataforma_movil/plataforma_movil.gd" id="1_beibd"]
+[ext_resource type="PackedScene" uid="uid://cjrbadco8rgt8" path="res://interactuables/estacion_control/estacion_control.tscn" id="1_pn45q"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abpqg"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_vd5s2"]
+size = Vector2(128, 16)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_bpggl"]
+size = Vector2(16, 128)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_4d0x4"]
+size = Vector2(16, 128)
+
+[node name="PlataformaMovil" type="AnimatableBody2D" unique_id=846299774]
+collision_mask = 0
+script = ExtResource("1_beibd")
+
+[node name="MarcadorVisual" type="ColorRect" parent="." unique_id=378384812]
+offset_left = -64.0
+offset_top = -64.0
+offset_right = 64.0
+offset_bottom = 64.0
+color = Color(0.5019608, 0.3764706, 0.7529412, 1)
+
+[node name="BarreraNorte" type="CollisionShape2D" parent="." unique_id=430401660]
+position = Vector2(0, -72)
+shape = SubResource("RectangleShape2D_abpqg")
+
+[node name="BarreraSur" type="CollisionShape2D" parent="." unique_id=2074365039]
+position = Vector2(0, 72)
+shape = SubResource("RectangleShape2D_vd5s2")
+
+[node name="BarreraOeste" type="CollisionShape2D" parent="." unique_id=1381679987]
+position = Vector2(-72, 0)
+shape = SubResource("RectangleShape2D_bpggl")
+
+[node name="BarreraEste" type="CollisionShape2D" parent="." unique_id=1695500898]
+position = Vector2(72, 0)
+shape = SubResource("RectangleShape2D_4d0x4")
+
+[node name="EstacionControl" parent="." unique_id=351547293 instance=ExtResource("1_pn45q")]

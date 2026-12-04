@@ -2,7 +2,7 @@
 
 Demake en 2D con vista cenital de Final Fantasy XIII, en formato de demo, desarrollado con Godot 4. Género: acción y RPG.
 
-> Proyecto de fans no oficial. No está afiliado ni respaldado por Square Enix. Final Fantasy es una marca registrada de Square Enix Holdings Co., Ltd.
+> Proyecto de fans no oficial y sin fines de lucro. No está afiliado ni respaldado por Square Enix. Final Fantasy es una marca registrada de Square Enix Holdings Co., Ltd.
 
 ## Estado del proyecto
 
@@ -60,7 +60,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 - [x] 2. Personaje, movimiento y cámara
 - [x] 3. Pasillo cortado en 2 y seguidor
 - [x] 4. Interacción base y estado global
-- [ ] 5. Objetos interactivos (en curso)
+- [x] 5. Objetos interactivos
 - [ ] 6. Datos del personaje y guardado
 - [ ] 7. Interfaz
 - [ ] 8. Sucesos en segundo plano
@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.9:** estación de control y plataforma móvil que lleva al jugador y al seguidor entre las dos mitades del pasillo.
 - **V.0.8:** señales de salto, salto del personaje y del seguidor, obstáculo delgado y plataforma que se sube y se baja.
 - **V.0.7:** esferas con objeto que se agregan al inventario con Espacio y no se pueden recoger dos veces.
 - **V.0.6:** estado global (inventario y banderas) e interacción con objetos mediante la tecla Espacio.
@@ -104,6 +105,7 @@ demake-final-fantasy-xiii-demo/
 │   ├── mapa_principal/
 │   └── pasillo_prueba/
 ├── sistemas/                 Sistemas reutilizables
+│   └── plataforma_movil/
 ├── project.godot
 └── README.md
 ```
@@ -140,6 +142,7 @@ demake-final-fantasy-xiii-demo/
 
 - Las paredes rodean el suelo por fuera.
 - La mitad 1 tiene un obstáculo normal, una plataforma que se sube y se baja con señales de salto y un obstáculo delgado que se salta. La mitad 2 no tiene obstáculos.
+- Las dos mitades se unen con una plataforma móvil sobre el vacío. Cada pared tiene un hueco para acceder a ella.
 
 ### Capas de colisión
 
@@ -167,6 +170,12 @@ La zona de interacción del jugador solo detecta la capa 4.
 - Las señales de salto hacen saltar automáticamente al personaje y al seguidor. Cada señal define la dirección, la distancia y la altura de aterrizaje.
 - Hay dos alturas: 0 (en el suelo) y 1 (encima de una plataforma).
 - Los bordes de las plataformas son invisibles y solo bloquean a quien está encima.
+
+### Plataforma móvil y estación de control
+
+- La estación de control está sobre una plataforma que cruza el vacío entre las dos mitades del pasillo.
+- Al activarla con Espacio, la plataforma lleva al jugador y al seguidor de un extremo al otro. Solo parte si ambos están completamente encima.
+- Durante el viaje el personaje no responde al teclado.
 
 ## Convenciones
 
@@ -221,6 +230,7 @@ Excepciones:
 | iu/titulo_ubicacion | LocationTitle |
 | niveles/pasillo_prueba | TestRoom |
 | niveles/mapa_principal | MainMap |
+| sistemas/plataforma_movil | MovingPlatform |
 
 ## Licencia
 

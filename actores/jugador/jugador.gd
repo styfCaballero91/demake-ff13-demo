@@ -1,7 +1,7 @@
 extends CharacterBody2D
 
 # Estados posibles del personaje
-enum State { IDLE, RUN, JUMP }
+enum State { IDLE, RUN, JUMP, RIDE }
 
 # Se emite al empezar un salto (punto de partida, punto de aterrizaje y altura de aterrizaje)
 signal jump_started(from_position: Vector2, landing_position: Vector2, landing_elevation: int)
@@ -38,8 +38,8 @@ func _physics_process(_delta: float) -> void:
 	# Lee la dirección desde las acciones de movimiento
 	var direction: Vector2 = Input.get_vector("mover_izquierda", "mover_derecha", "mover_arriba", "mover_abajo")
 
-	# Guarda la dirección solo si el personaje se está moviendo y no está saltando
-	if direction != Vector2.ZERO and current_state != State.JUMP:
+	# Guarda la dirección solo si el personaje se está moviendo y no está saltando ni viajando
+	if direction != Vector2.ZERO and current_state != State.JUMP and current_state != State.RIDE:
 		facing_direction = direction
 
 	# Ejecuta la lógica del estado actual
@@ -50,6 +50,8 @@ func _physics_process(_delta: float) -> void:
 			_state_run(direction)
 		State.JUMP:
 			_state_jump()
+		State.RIDE:
+			_state_ride()
 
 func change_state(new_state: State) -> void:
 	# Cambia el estado actual
@@ -73,6 +75,14 @@ func start_jump(target_position: Vector2, target_elevation: int = 0) -> void:
 	var arc_tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	arc_tween.tween_property(visual, "position:y", -JUMP_HEIGHT, JUMP_DURATION / 2.0).as_relative().set_ease(Tween.EASE_OUT)
 	arc_tween.tween_property(visual, "position:y", JUMP_HEIGHT, JUMP_DURATION / 2.0).as_relative().set_ease(Tween.EASE_IN)
+
+func set_riding(value: bool) -> void:
+	# Activa o desactiva el viaje en plataforma: durante el viaje el personaje no responde al teclado
+	velocity = Vector2.ZERO
+	if value:
+		change_state(State.RIDE)
+	else:
+		change_state(State.IDLE)
 
 func _on_jump_finished(landing_elevation: int) -> void:
 	# Al aterrizar actualiza la altura y vuelve a reposo
@@ -103,4 +113,8 @@ func _state_run(direction: Vector2) -> void:
 
 func _state_jump() -> void:
 	# Durante el salto el movimiento lo controla el Tween, no el teclado
+	pass
+
+func _state_ride() -> void:
+	# Durante el viaje la plataforma mueve al personaje, no el teclado
 	pass

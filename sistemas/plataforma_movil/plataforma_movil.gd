@@ -1,0 +1,104 @@
+class_name MovingPlatform
+extends AnimatableBody2D
+
+# Mitad del lado de la plataforma en píxeles (la plataforma mide 128 × 128)
+const HALF_SIZE: float = 64.0
+
+# Posición de los pies respecto al origen del personaje
+const FEET_OFFSET: Vector2 = Vector2(0, 16)
+
+# Mitad del tamaño de la colisión de los pies del personaje (24 × 16)
+const FEET_HALF_SIZE: Vector2 = Vector2(12, 8)
+
+# Desplazamiento del viaje desde el punto A hasta el punto B (en píxeles)
+@export var travel_offset: Vector2 = Vector2(192, 0)
+
+# Duración del viaje en segundos
+@export var travel_time: float = 4.0
+
+# Personaje principal (se asigna desde el Inspector)
+@export var player: Node2D
+
+# Personaje seguidor (se asigna desde el Inspector)
+@export var follower: Node2D
+
+# Punto A: posición inicial de la plataforma
+var point_a: Vector2
+
+# Punto B: posición final de la plataforma
+var point_b: Vector2
+
+# Indica si la plataforma está en el punto A
+var is_at_a: bool = true
+
+# Indica si la plataforma se está moviendo
+var is_moving: bool = false
+
+# Barreras de los lados oeste y este (se abren solo cuando la plataforma está detenida en un extremo)
+@onready var west_barrier: CollisionShape2D = $BarreraOeste
+@onready var east_barrier: CollisionShape2D = $BarreraEste
+
+# Estación de control que activa el viaje
+@onready var station: ControlStation = $EstacionControl
+
+func _ready() -> void:
+	# Guarda los puntos A y B del viaje
+	point_a = global_position
+	point_b = point_a + travel_offset
+
+	# Abre la barrera del lado donde está detenida la plataforma
+	_update_barriers()
+
+	# Escucha cuando se activa la estación
+	station.activated.connect(_on_station_activated)
+
+func _on_station_activated() -> void:
+	# Ignora la orden si la plataforma ya se está moviendo
+	if is_moving:
+		return
+
+	# Solo parte si el jugador y el seguidor están completamente encima
+	if not _is_on_platform(player) or not _is_on_platform(follower):
+		return
+
+	_start_travel()
+
+func _is_on_platform(body: Node2D) -> bool:
+	# Calcula la posición de los pies del personaje respecto al centro de la plataforma
+	var feet_position: Vector2 = to_local(body.global_position + FEET_OFFSET)
+	return absf(feet_position.x) <= HALF_SIZE - FEET_HALF_SIZE.x and absf(feet_position.y) <= HALF_SIZE - FEET_HALF_SIZE.y
+
+func _start_travel() -> void:
+	# Cierra todas las barreras durante el viaje
+	is_moving = true
+	_update_barriers()
+
+	# Los personajes dejan de responder mientras viajan
+	player.set_riding(true)
+	follower.set_riding(true)
+
+	# Mueve la plataforma hasta el otro extremo
+	var destination: Vector2 = point_b if is_at_a else point_a
+	var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	tween.tween_method(_move_to, global_position, destination, travel_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	tween.finished.connect(_on_travel_finished)
+
+func _move_to(new_position: Vector2) -> void:
+	# Mueve la plataforma y a quienes van encima el mismo desplazamiento
+	var movement: Vector2 = new_position - global_position
+	global_position = new_position
+	player.global_position += movement
+	follower.global_position += movement
+
+func _on_travel_finished() -> void:
+	# Registra el nuevo extremo, abre su barrera y devuelve el control a los personajes
+	is_moving = false
+	is_at_a = not is_at_a
+	_update_barriers()
+	player.set_riding(false)
+	follower.set_riding(false)
+
+func _update_barriers() -> void:
+	# Oeste: abierta solo cuando está detenida en el punto A. Este: abierta solo cuando está detenida en el punto B
+	west_barrier.set_deferred("disabled", not is_moving and is_at_a)
+	east_barrier.set_deferred("disabled", not is_moving and not is_at_a)

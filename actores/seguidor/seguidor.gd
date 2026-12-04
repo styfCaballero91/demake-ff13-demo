@@ -32,6 +32,9 @@ var target_is_jumping: bool = false
 # Indica si el seguidor está saltando
 var is_jumping: bool = false
 
+# Indica si el seguidor viaja en una plataforma
+var is_riding: bool = false
+
 # Nivel de altura actual: 0 = en el suelo, 1 = encima de una plataforma
 var elevation: int = 0
 
@@ -56,6 +59,10 @@ func _ready() -> void:
 func _physics_process(_delta: float) -> void:
 	# No hace nada si no hay objetivo asignado
 	if target == null:
+		return
+
+	# No se mueve mientras viaja en una plataforma
+	if is_riding:
 		return
 
 	# Guarda un punto nuevo cuando el objetivo se aleja del último punto (salvo durante su salto)
@@ -100,6 +107,17 @@ func start_jump(landing_position: Vector2, landing_elevation: int) -> void:
 	var arc_tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	arc_tween.tween_property(visual, "position:y", -JUMP_HEIGHT, JUMP_DURATION / 2.0).as_relative().set_ease(Tween.EASE_OUT)
 	arc_tween.tween_property(visual, "position:y", JUMP_HEIGHT, JUMP_DURATION / 2.0).as_relative().set_ease(Tween.EASE_IN)
+
+func set_riding(value: bool) -> void:
+	# Activa o desactiva el viaje en plataforma: durante el viaje el seguidor no se mueve
+	is_riding = value
+	velocity = Vector2.ZERO
+
+	# Al terminar el viaje reinicia el rastro desde la posición actual del objetivo
+	if not value and target != null:
+		trail.clear()
+		trail.append({"position": target.global_position})
+		target_is_jumping = false
 
 func _on_jump_finished(landing_elevation: int) -> void:
 	# Al aterrizar actualiza la altura y vuelve a seguir el rastro
