@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.10:** datos del Jugador: salud, estados alterados y habilidades de muestra.
 - **V.0.9:** estación de control y plataforma móvil que lleva al jugador y al seguidor entre las dos mitades del pasillo.
 - **V.0.8:** señales de salto, salto del personaje y del seguidor, obstáculo delgado y plataforma que se sube y se baja.
 - **V.0.7:** esferas con objeto que se agregan al inventario con Espacio y no se pueden recoger dos veces.
@@ -136,7 +137,7 @@ demake-final-fantasy-xiii-demo/
 | Zona | Tamaño |
 |---|---|
 | Mitad 1 (suelo) | 20 × 12 tiles |
-| Vacío entre mitades | 12 tiles de ancho |
+| Vacío entre mitades | 13 tiles de ancho (11 celdas vacías entre paredes) |
 | Mitad 2 (suelo) | 26 × 12 tiles |
 | Total, con paredes | 60 × 14 tiles (1920 × 448 px) |
 
@@ -164,6 +165,13 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `ZonaInteraccion` (hijo del Jugador): área de 32 × 32 px frente al personaje que detecta los objetos interactivos.
 - `Interactable` (`interactuables/interactuable.gd`): script base de los objetos interactivos.
 - Acción del Mapa de entrada (Input Map): `interactuar` (Espacio).
+
+### Datos del personaje
+
+- `CharacterData` (`datos/datos_personaje.gd`): salud actual y máxima, estados alterados activos y habilidades del personaje.
+- `StatusEffect` (`datos/estado_alterado.gd`): estados alterados Envenenado, Quemado y Confundido.
+- `Ability` (`datos/habilidad.gd`): habilidad con nombre y descripción. Habilidades de muestra: Ataque y Ataque circular (`datos/habilidad_ataque.tres` y `datos/habilidad_ataque_circular.tres`).
+- `EstadoGlobal` guarda los datos del Jugador en `player_data`.
 
 ### Saltos y plataformas
 

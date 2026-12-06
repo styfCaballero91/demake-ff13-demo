@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Ability" format=3 uid="uid://0xd22f2x3vt"]
+
+[ext_resource type="Script" uid="uid://brjkmr3ngluqd" path="res://datos/habilidad.gd" id="1_ndpjq"]
+
+[resource]
+script = ExtResource("1_ndpjq")
+ability_name = "Ataque circular"
+description = "Golpe que alcanza a los enemigos alrededor."
+metadata/_custom_type_script = "uid://brjkmr3ngluqd"
