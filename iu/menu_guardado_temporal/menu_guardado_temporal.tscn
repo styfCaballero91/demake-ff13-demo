@@ -1,0 +1,38 @@
+[gd_scene format=3 uid="uid://4u6cmapbviuj"]
+
+[ext_resource type="Script" uid="uid://d2r10v4u1ym6c" path="res://iu/menu_guardado_temporal/menu_guardado_temporal.gd" id="1_mk3w6"]
+
+[node name="MenuGuardadoTemporal" type="CanvasLayer" unique_id=1367040561]
+process_mode = 3
+script = ExtResource("1_mk3w6")
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=345588650]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro" unique_id=655733683]
+custom_minimum_size = Vector2(220, 0)
+layout_mode = 2
+
+[node name="Contenedor" type="VBoxContainer" parent="Centro/Panel" unique_id=1761503399]
+layout_mode = 2
+
+[node name="EtiquetaMensaje" type="Label" parent="Centro/Panel/Contenedor" unique_id=192528010]
+layout_mode = 2
+text = "Estación de guardado"
+horizontal_alignment = 1
+
+[node name="BotonGuardar" type="Button" parent="Centro/Panel/Contenedor" unique_id=1593313780]
+layout_mode = 2
+text = "Guardar"
+
+[node name="BotonCargar" type="Button" parent="Centro/Panel/Contenedor" unique_id=1197202947]
+layout_mode = 2
+text = "Cargar"
+
+[node name="BotonCerrar" type="Button" parent="Centro/Panel/Contenedor" unique_id=2057006923]
+layout_mode = 2
+text = "Cerrar"

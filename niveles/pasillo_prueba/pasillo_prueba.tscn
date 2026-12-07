@@ -6,6 +6,7 @@
 [ext_resource type="PackedScene" uid="uid://v6xo65vhcv2s" path="res://sistemas/plataforma_movil/plataforma_movil.tscn" id="2_yp6un"]
 [ext_resource type="PackedScene" uid="uid://o0sw3op6vwft" path="res://actores/seguidor/seguidor.tscn" id="3_1hahj"]
 [ext_resource type="PackedScene" uid="uid://cddrwsbo5vobl" path="res://interactuables/senal_salto/senal_salto.tscn" id="3_s1nmh"]
+[ext_resource type="PackedScene" uid="uid://d0o3lx2sp23dw" path="res://interactuables/estacion_guardado/estacion_guardado.tscn" id="5_othk7"]
 
 [node name="PasilloPrueba" type="Node2D" unique_id=965386833]
 
@@ -41,6 +42,12 @@ flag_name = "esfera_prueba_1_recogida"
 
 [node name="SenalSalto" parent="." unique_id=1253213149 instance=ExtResource("3_s1nmh")]
 position = Vector2(80, 208)
+
+[node name="EstacionGuardado1" parent="." unique_id=2052124125 instance=ExtResource("5_othk7")]
+position = Vector2(80, 336)
+
+[node name="EstacionGuardado2" parent="." unique_id=1783105303 instance=ExtResource("5_othk7")]
+position = Vector2(1200, 336)
 
 [node name="Jugador" parent="." unique_id=879637461 instance=ExtResource("1_jhrqs")]
 position = Vector2(48, 192)

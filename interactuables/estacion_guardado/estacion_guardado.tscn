@@ -1,0 +1,21 @@
+[gd_scene format=3 uid="uid://d0o3lx2sp23dw"]
+
+[ext_resource type="Script" uid="uid://pforrb30gx2p" path="res://interactuables/estacion_guardado/estacion_guardado.gd" id="1_sqwh6"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abpqg"]
+size = Vector2(24, 24)
+
+[node name="EstacionGuardado" type="Area2D" unique_id=2052124125]
+collision_layer = 8
+collision_mask = 0
+script = ExtResource("1_sqwh6")
+
+[node name="FormaColision" type="CollisionShape2D" parent="." unique_id=1683466302]
+shape = SubResource("RectangleShape2D_abpqg")
+
+[node name="MarcadorVisual" type="ColorRect" parent="." unique_id=104230525]
+offset_left = -12.0
+offset_top = -12.0
+offset_right = 12.0
+offset_bottom = 12.0
+color = Color(0, 1, 0, 1)

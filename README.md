@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.11:** estación de guardado en cada mitad del pasillo, con menú temporal para guardar y cargar el inventario y las banderas.
 - **V.0.10:** datos del Jugador: salud, estados alterados y habilidades de muestra.
 - **V.0.9:** estación de control y plataforma móvil que lleva al jugador y al seguidor entre las dos mitades del pasillo.
 - **V.0.8:** señales de salto, salto del personaje y del seguidor, obstáculo delgado y plataforma que se sube y se baja.
@@ -99,6 +100,7 @@ demake-final-fantasy-xiii-demo/
 │   ├── estacion_guardado/
 │   └── senal_salto/
 ├── iu/
+│   ├── menu_guardado_temporal/
 │   ├── menu_pausa/
 │   ├── subtitulos_dialogos/
 │   └── titulo_ubicacion/
@@ -172,6 +174,13 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `StatusEffect` (`datos/estado_alterado.gd`): estados alterados Envenenado, Quemado y Confundido.
 - `Ability` (`datos/habilidad.gd`): habilidad con nombre y descripción. Habilidades de muestra: Ataque y Ataque circular (`datos/habilidad_ataque.tres` y `datos/habilidad_ataque_circular.tres`).
 - `EstadoGlobal` guarda los datos del Jugador en `player_data`.
+
+### Guardado
+
+- `SistemaGuardado` (Autoload en `autoload/sistema_guardado.gd`): guarda y carga la partida en el archivo `user://partida.dat`. Hay una sola ranura. Por ahora guarda el inventario y las banderas.
+- `SaveStation` (`interactuables/estacion_guardado/`): estación de guardado con marcador verde. Se activa con Espacio y abre el menú temporal. Hay una en cada mitad del pasillo.
+- Menú temporal (`iu/menu_guardado_temporal/`): opciones Guardar, Cargar y Cerrar. Se maneja con las flechas y Espacio, y Escape lo cierra. Pausa el juego mientras está abierto. Se modificará en fases futuras.
+- Si no hay partida guardada o el archivo está dañado, Cargar no cambia nada.
 
 ### Saltos y plataformas
 
