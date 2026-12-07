@@ -8,7 +8,7 @@ size = Vector2(32, 48)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_abpqg"]
 size = Vector2(24, 16)
 
-[node name="Seguidor" type="CharacterBody2D" unique_id=432152677]
+[node name="Seguidor" type="CharacterBody2D" unique_id=432152677 groups=["seguidor"]]
 collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_p45sy")

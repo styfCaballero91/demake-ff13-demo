@@ -38,3 +38,39 @@ func add_ability(ability: Ability) -> void:
 func has_ability(ability: Ability) -> bool:
 	# Indica si el personaje tiene la habilidad
 	return abilities.has(ability)
+
+func to_dict() -> Dictionary:
+	# Convierte los estados alterados a una lista de números
+	var effects: Array = []
+	for effect in status_effects:
+		effects.append(effect)
+
+	# Convierte las habilidades a una lista de rutas de archivo
+	var ability_paths: Array = []
+	for ability in abilities:
+		ability_paths.append(ability.resource_path)
+
+	# Devuelve todos los datos en un diccionario para guardarlos
+	return {
+		"max_health": max_health,
+		"current_health": current_health,
+		"status_effects": effects,
+		"abilities": ability_paths,
+	}
+
+func from_dict(data: Dictionary) -> void:
+	# Restaura la salud (usa la salud máxima si falta algún dato)
+	max_health = data.get("max_health", 100)
+	set_health(data.get("current_health", max_health))
+
+	# Restaura los estados alterados
+	status_effects.clear()
+	for effect in data.get("status_effects", []):
+		add_status(effect)
+
+	# Restaura las habilidades cargando cada archivo guardado
+	abilities.clear()
+	for path in data.get("abilities", []):
+		var ability: Ability = load(path) as Ability
+		if ability != null:
+			add_ability(ability)

@@ -15,7 +15,7 @@ size = Vector2(16, 128)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_4d0x4"]
 size = Vector2(16, 128)
 
-[node name="PlataformaMovil" type="AnimatableBody2D" unique_id=846299774]
+[node name="PlataformaMovil" type="AnimatableBody2D" unique_id=846299774 groups=["plataforma_movil"]]
 collision_mask = 0
 script = ExtResource("1_beibd")
 

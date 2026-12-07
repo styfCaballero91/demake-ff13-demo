@@ -38,10 +38,20 @@ var is_riding: bool = false
 # Nivel de altura actual: 0 = en el suelo, 1 = encima de una plataforma
 var elevation: int = 0
 
+# Tweens del salto en curso (se guardan para poder cancelarlos al cargar una partida)
+var move_tween: Tween
+var arc_tween: Tween
+
+# Posición vertical normal del sprite (sin el arco del salto)
+var visual_base_y: float = 0.0
+
 # Sprite del seguidor (se usa para dibujar el arco del salto)
 @onready var visual: Sprite2D = $MarcadorVisual
 
 func _ready() -> void:
+	# Guarda la posición vertical normal del sprite
+	visual_base_y = visual.position.y
+
 	# Ajusta las colisiones según la altura inicial
 	_update_collision_mask()
 
@@ -99,12 +109,12 @@ func start_jump(landing_position: Vector2, landing_elevation: int) -> void:
 	velocity = Vector2.ZERO
 
 	# Mueve al seguidor hasta el punto de aterrizaje
-	var move_tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	move_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	move_tween.tween_property(self, "global_position", landing_position, JUMP_DURATION)
 	move_tween.finished.connect(_on_jump_finished.bind(landing_elevation))
 
 	# Sube y baja el sprite para dibujar el arco del salto
-	var arc_tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	arc_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
 	arc_tween.tween_property(visual, "position:y", -JUMP_HEIGHT, JUMP_DURATION / 2.0).as_relative().set_ease(Tween.EASE_OUT)
 	arc_tween.tween_property(visual, "position:y", JUMP_HEIGHT, JUMP_DURATION / 2.0).as_relative().set_ease(Tween.EASE_IN)
 
@@ -119,10 +129,44 @@ func set_riding(value: bool) -> void:
 		trail.append({"position": target.global_position})
 		target_is_jumping = false
 
+func set_elevation(value: int) -> void:
+	# Cambia la altura y actualiza las colisiones según la nueva altura
+	elevation = value
+	_update_collision_mask()
+
+func get_save_data() -> Dictionary:
+	# Devuelve los datos del Seguidor que se guardan: posición y altura
+	return {
+		"position": global_position,
+		"elevation": elevation,
+	}
+
+func apply_save_data(data: Dictionary) -> void:
+	# Cancela cualquier salto en curso y devuelve el sprite a su posición normal
+	if move_tween != null and move_tween.is_valid():
+		move_tween.kill()
+	if arc_tween != null and arc_tween.is_valid():
+		arc_tween.kill()
+	visual.position.y = visual_base_y
+
+	# Coloca al seguidor en la posición y la altura guardadas
+	global_position = data.get("position", global_position)
+	set_elevation(data.get("elevation", 0))
+
+	# Reinicia sus estados y su velocidad
+	velocity = Vector2.ZERO
+	is_jumping = false
+	is_riding = false
+	target_is_jumping = false
+
+	# Reinicia el rastro desde la posición actual del objetivo
+	trail.clear()
+	if target != null:
+		trail.append({"position": target.global_position})
+
 func _on_jump_finished(landing_elevation: int) -> void:
 	# Al aterrizar actualiza la altura y vuelve a seguir el rastro
-	elevation = landing_elevation
-	_update_collision_mask()
+	set_elevation(landing_elevation)
 	is_jumping = false
 
 func _update_collision_mask() -> void:

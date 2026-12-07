@@ -84,10 +84,30 @@ func set_riding(value: bool) -> void:
 	else:
 		change_state(State.IDLE)
 
+func set_elevation(value: int) -> void:
+	# Cambia la altura y actualiza las colisiones según la nueva altura
+	elevation = value
+	_update_collision_mask()
+
+func get_save_data() -> Dictionary:
+	# Devuelve los datos del Jugador que se guardan: posición y altura
+	return {
+		"position": global_position,
+		"elevation": elevation,
+	}
+
+func apply_save_data(data: Dictionary) -> void:
+	# Coloca al personaje en la posición y la altura guardadas
+	global_position = data.get("position", global_position)
+	set_elevation(data.get("elevation", 0))
+
+	# Lo deja en reposo y sin velocidad
+	velocity = Vector2.ZERO
+	change_state(State.IDLE)
+
 func _on_jump_finished(landing_elevation: int) -> void:
 	# Al aterrizar actualiza la altura y vuelve a reposo
-	elevation = landing_elevation
-	_update_collision_mask()
+	set_elevation(landing_elevation)
 	change_state(State.IDLE)
 	jump_finished.emit()
 

@@ -34,6 +34,9 @@ var is_at_a: bool = true
 # Indica si la plataforma se está moviendo
 var is_moving: bool = false
 
+# Tween del viaje en curso (se guarda para poder cancelarlo al cargar una partida)
+var travel_tween: Tween
+
 # Barreras de los lados oeste y este (se abren solo cuando la plataforma está detenida en un extremo)
 @onready var west_barrier: CollisionShape2D = $BarreraOeste
 @onready var east_barrier: CollisionShape2D = $BarreraEste
@@ -51,6 +54,25 @@ func _ready() -> void:
 
 	# Escucha cuando se activa la estación
 	station.activated.connect(_on_station_activated)
+
+func get_save_data() -> Dictionary:
+	# Devuelve el dato de la plataforma que se guarda: si está en el punto A o en el B
+	return {
+		"is_at_a": is_at_a,
+	}
+
+func apply_save_data(data: Dictionary) -> void:
+	# Cancela cualquier viaje en curso
+	if travel_tween != null and travel_tween.is_valid():
+		travel_tween.kill()
+	is_moving = false
+
+	# Coloca la plataforma en el punto A o en el B según lo guardado
+	is_at_a = data.get("is_at_a", true)
+	global_position = point_a if is_at_a else point_b
+
+	# Abre la barrera del lado donde quedó detenida la plataforma
+	_update_barriers()
 
 func _on_station_activated() -> void:
 	# Ignora la orden si la plataforma ya se está moviendo
@@ -79,9 +101,9 @@ func _start_travel() -> void:
 
 	# Mueve la plataforma hasta el otro extremo
 	var destination: Vector2 = point_b if is_at_a else point_a
-	var tween: Tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
-	tween.tween_method(_move_to, global_position, destination, travel_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
-	tween.finished.connect(_on_travel_finished)
+	travel_tween = create_tween().set_process_mode(Tween.TWEEN_PROCESS_PHYSICS)
+	travel_tween.tween_method(_move_to, global_position, destination, travel_time).set_trans(Tween.TRANS_SINE).set_ease(Tween.EASE_IN_OUT)
+	travel_tween.finished.connect(_on_travel_finished)
 
 func _move_to(new_position: Vector2) -> void:
 	# Mueve la plataforma y a quienes van encima el mismo desplazamiento

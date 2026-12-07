@@ -61,7 +61,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 - [x] 3. Pasillo cortado en 2 y seguidor
 - [x] 4. Interacción base y estado global
 - [x] 5. Objetos interactivos
-- [ ] 6. Datos del personaje y guardado
+- [x] 6. Datos del personaje y guardado
 - [ ] 7. Interfaz
 - [ ] 8. Sucesos en segundo plano
 - [ ] 9. Prueba integrada del pasillo (Hito 1: test room completa)
@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.12:** guardado y carga completos: datos del personaje, posición y altura del Jugador y del Seguidor, y estado de la plataforma móvil.
 - **V.0.11:** estación de guardado en cada mitad del pasillo, con menú temporal para guardar y cargar el inventario y las banderas.
 - **V.0.10:** datos del Jugador: salud, estados alterados y habilidades de muestra.
 - **V.0.9:** estación de control y plataforma móvil que lleva al jugador y al seguidor entre las dos mitades del pasillo.
@@ -177,10 +178,11 @@ La zona de interacción del jugador solo detecta la capa 4.
 
 ### Guardado
 
-- `SistemaGuardado` (Autoload en `autoload/sistema_guardado.gd`): guarda y carga la partida en el archivo `user://partida.dat`. Hay una sola ranura. Por ahora guarda el inventario y las banderas.
+- `SistemaGuardado` (Autoload en `autoload/sistema_guardado.gd`): guarda y carga la partida en el archivo `user://partida.dat`. Hay una sola ranura. Guarda el inventario, las banderas, los datos del personaje, la posición y la altura del Jugador y del Seguidor, y el estado de la plataforma móvil (en A o en B).
 - `SaveStation` (`interactuables/estacion_guardado/`): estación de guardado con marcador verde. Se activa con Espacio y abre el menú temporal. Hay una en cada mitad del pasillo.
 - Menú temporal (`iu/menu_guardado_temporal/`): opciones Guardar, Cargar y Cerrar. Se maneja con las flechas y Espacio, y Escape lo cierra. Pausa el juego mientras está abierto. Se modificará en fases futuras.
 - Si no hay partida guardada o el archivo está dañado, Cargar no cambia nada.
+- El Jugador, el Seguidor y la plataforma móvil pertenecen a los grupos `jugador`, `seguidor` y `plataforma_movil`. Cada uno tiene `get_save_data()` y `apply_save_data()`. Al cargar, el Seguidor reinicia su rastro.
 
 ### Saltos y plataformas
 

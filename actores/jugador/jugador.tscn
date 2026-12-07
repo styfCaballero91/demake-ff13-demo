@@ -12,7 +12,7 @@ size = Vector2(24, 16)
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_vd5s2"]
 size = Vector2(32, 32)
 
-[node name="Jugador" type="CharacterBody2D" unique_id=879637461]
+[node name="Jugador" type="CharacterBody2D" unique_id=879637461 groups=["jugador"]]
 collision_layer = 2
 motion_mode = 1
 script = ExtResource("1_taipi")
