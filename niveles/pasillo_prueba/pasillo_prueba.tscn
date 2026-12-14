@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://o0sw3op6vwft" path="res://actores/seguidor/seguidor.tscn" id="3_1hahj"]
 [ext_resource type="PackedScene" uid="uid://cddrwsbo5vobl" path="res://interactuables/senal_salto/senal_salto.tscn" id="3_s1nmh"]
 [ext_resource type="PackedScene" uid="uid://d0o3lx2sp23dw" path="res://interactuables/estacion_guardado/estacion_guardado.tscn" id="5_othk7"]
+[ext_resource type="PackedScene" uid="uid://bu4jp8bv48nx3" path="res://iu/titulo_sector/titulo_sector.tscn" id="8_ged7y"]
 
 [node name="PasilloPrueba" type="Node2D" unique_id=965386833]
 
@@ -59,5 +60,8 @@ limit_bottom = 448
 [node name="Seguidor" parent="." unique_id=432152677 node_paths=PackedStringArray("target") instance=ExtResource("3_1hahj")]
 position = Vector2(48, 256)
 target = NodePath("../Jugador")
+
+[node name="TituloSector" parent="." unique_id=466965724 instance=ExtResource("8_ged7y")]
+sector_name = "Sector de prueba"
 
 [editable path="Jugador"]

@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.13:** título grande con el nombre del sector que aparece al iniciar la escena.
 - **V.0.12:** guardado y carga completos: datos del personaje, posición y altura del Jugador y del Seguidor, y estado de la plataforma móvil.
 - **V.0.11:** estación de guardado en cada mitad del pasillo, con menú temporal para guardar y cargar el inventario y las banderas.
 - **V.0.10:** datos del Jugador: salud, estados alterados y habilidades de muestra.
@@ -104,6 +105,7 @@ demake-final-fantasy-xiii-demo/
 │   ├── menu_guardado_temporal/
 │   ├── menu_pausa/
 │   ├── subtitulos_dialogos/
+│   ├── titulo_sector/
 │   └── titulo_ubicacion/
 ├── niveles/
 │   ├── mapa_principal/
@@ -195,6 +197,10 @@ La zona de interacción del jugador solo detecta la capa 4.
 - La estación de control está sobre una plataforma que cruza el vacío entre las dos mitades del pasillo.
 - Al activarla con Espacio, la plataforma lleva al jugador y al seguidor de un extremo al otro. Solo parte si ambos están completamente encima.
 - Durante el viaje el personaje no responde al teclado.
+
+### Interfaz
+
+- `TituloSector` (`iu/titulo_sector/`): título grande con el nombre del sector. Aparece al iniciar la escena, se queda 3 s y se desvanece. Se muestra a la derecha, centrado verticalmente. El nombre se configura en el Inspector (`sector_name`).
 
 ## Convenciones
 
