@@ -1,0 +1,28 @@
+[gd_resource type="Resource" script_class="Dialogue" format=3 uid="uid://dp21qyss133be"]
+
+[ext_resource type="Script" uid="uid://dbqpju5lj4gyu" path="res://datos/linea_dialogo.gd" id="1_6m23t"]
+[ext_resource type="Script" uid="uid://mm4qo7n8mrf" path="res://datos/dialogo.gd" id="2_8dugn"]
+
+[sub_resource type="Resource" id="Resource_gt51i"]
+script = ExtResource("1_6m23t")
+speaker = "Jugador"
+text = "Parece que el camino sigue hacia el otro lado."
+metadata/_custom_type_script = "uid://dbqpju5lj4gyu"
+
+[sub_resource type="Resource" id="Resource_tvek1"]
+script = ExtResource("1_6m23t")
+speaker = "Seguidor"
+text = "Hay una plataforma más adelante. Quizás podamos cruzar con ella."
+duration = 4.0
+metadata/_custom_type_script = "uid://dbqpju5lj4gyu"
+
+[sub_resource type="Resource" id="Resource_78ip0"]
+script = ExtResource("1_6m23t")
+speaker = "Jugador"
+text = "Vamos. Quédate cerca."
+metadata/_custom_type_script = "uid://dbqpju5lj4gyu"
+
+[resource]
+script = ExtResource("2_8dugn")
+lines = Array[ExtResource("1_6m23t")]([SubResource("Resource_gt51i"), SubResource("Resource_tvek1"), SubResource("Resource_78ip0")])
+metadata/_custom_type_script = "uid://mm4qo7n8mrf"

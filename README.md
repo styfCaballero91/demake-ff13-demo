@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.15:** subtítulos de diálogo abajo a la izquierda y zona que activa un diálogo de muestra una sola vez.
 - **V.0.14:** título y subtítulo de ubicación (lugar y sector) abajo a la derecha, con zonas que los activan al cambiar de lugar.
 - **V.0.13:** título grande con el nombre del sector que aparece al iniciar la escena.
 - **V.0.12:** guardado y carga completos: datos del personaje, posición y altura del Jugador y del Seguidor, y estado de la plataforma móvil.
@@ -113,6 +114,7 @@ demake-final-fantasy-xiii-demo/
 │   └── pasillo_prueba/
 ├── sistemas/                 Sistemas reutilizables
 │   ├── plataforma_movil/
+│   ├── zona_dialogo/
 │   └── zona_ubicacion/
 ├── project.godot
 └── README.md
@@ -205,6 +207,9 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `TituloSector` (`iu/titulo_sector/`): título grande con el nombre del sector. Aparece al iniciar la escena, se queda 3 s y se desvanece. Se muestra a la derecha, centrado verticalmente. El nombre se configura en el Inspector (`sector_name`).
 - `TituloUbicacion` (`iu/titulo_ubicacion/`): título (lugar) y subtítulo (sector) abajo a la derecha. Se muestran 4 s con desvanecimiento después del título grande al iniciar la escena y cada vez que el Jugador entra en un lugar distinto del anterior. Se puede mostrar desde otros scripts con `show_location()` (por ejemplo, al salir del combate).
 - `ZonaUbicacion` (`sistemas/zona_ubicacion/`): área que detecta al Jugador (capa 2) y avisa el nombre del lugar y del sector. Hay dos: «Pasillo oeste» y «Pasillo este».
+- `SubtitulosDialogos` (`iu/subtitulos_dialogos/`): subtítulos abajo a la izquierda con el nombre de quien habla y el texto de cada línea. Las líneas avanzan solas según su duración y el juego no se detiene. Se muestran con `play_dialogue()`.
+- `Dialogue` y `DialogueLine` (`datos/dialogo.gd` y `datos/linea_dialogo.gd`): un diálogo es una lista de líneas, cada una con hablante, texto y duración. El diálogo de muestra está en `datos/dialogos/dialogo_prueba.tres`.
+- `ZonaDialogo` (`sistemas/zona_dialogo/`): área que muestra un diálogo una sola vez cuando entra el Jugador. Usa una bandera de `EstadoGlobal`, así que no se repite después de guardar y cargar. Hay una junto a la plataforma del pasillo oeste.
 
 ## Convenciones
 
@@ -261,6 +266,7 @@ Excepciones:
 | niveles/pasillo_prueba | TestRoom |
 | niveles/mapa_principal | MainMap |
 | sistemas/plataforma_movil | MovingPlatform |
+| sistemas/zona_dialogo | DialogueZone |
 | sistemas/zona_ubicacion | LocationZone |
 
 ## Licencia

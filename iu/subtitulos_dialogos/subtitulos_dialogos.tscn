@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://dk8qe8evos80v"]
+
+[ext_resource type="Script" uid="uid://geh3w6ui1hwb" path="res://iu/subtitulos_dialogos/subtitulos_dialogos.gd" id="1_ohfqf"]
+
+[node name="SubtitulosDialogos" type="CanvasLayer" unique_id=1006149826]
+script = ExtResource("1_ohfqf")
+
+[node name="Contenedor" type="VBoxContainer" parent="." unique_id=1943922067]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = 32.0
+offset_right = -208.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="EtiquetaHablante" type="Label" parent="Contenedor" unique_id=1153386471]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Jugador"
+
+[node name="EtiquetaTexto" type="Label" parent="Contenedor" unique_id=2076114993]
+layout_mode = 2
+theme_override_font_sizes/font_size = 18
+text = "Parece que el camino sigue hacia el otro lado."
+autowrap_mode = 2
