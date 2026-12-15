@@ -1,4 +1,8 @@
+class_name SectorTitle
 extends CanvasLayer
+
+# Se emite cuando el título termina de desvanecerse
+signal title_finished
 
 # Duración en segundos de la aparición y del desvanecimiento del título
 const FADE_TIME: float = 0.5
@@ -26,3 +30,8 @@ func show_title() -> void:
 	tween.tween_property(title_label, "modulate:a", 1.0, FADE_TIME)
 	tween.tween_interval(HOLD_TIME)
 	tween.tween_property(title_label, "modulate:a", 0.0, FADE_TIME)
+	tween.finished.connect(_on_tween_finished)
+
+func _on_tween_finished() -> void:
+	# Avisa que el título terminó de desvanecerse
+	title_finished.emit()

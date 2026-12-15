@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.14:** título y subtítulo de ubicación (lugar y sector) abajo a la derecha, con zonas que los activan al cambiar de lugar.
 - **V.0.13:** título grande con el nombre del sector que aparece al iniciar la escena.
 - **V.0.12:** guardado y carga completos: datos del personaje, posición y altura del Jugador y del Seguidor, y estado de la plataforma móvil.
 - **V.0.11:** estación de guardado en cada mitad del pasillo, con menú temporal para guardar y cargar el inventario y las banderas.
@@ -111,7 +112,8 @@ demake-final-fantasy-xiii-demo/
 │   ├── mapa_principal/
 │   └── pasillo_prueba/
 ├── sistemas/                 Sistemas reutilizables
-│   └── plataforma_movil/
+│   ├── plataforma_movil/
+│   └── zona_ubicacion/
 ├── project.godot
 └── README.md
 ```
@@ -201,6 +203,8 @@ La zona de interacción del jugador solo detecta la capa 4.
 ### Interfaz
 
 - `TituloSector` (`iu/titulo_sector/`): título grande con el nombre del sector. Aparece al iniciar la escena, se queda 3 s y se desvanece. Se muestra a la derecha, centrado verticalmente. El nombre se configura en el Inspector (`sector_name`).
+- `TituloUbicacion` (`iu/titulo_ubicacion/`): título (lugar) y subtítulo (sector) abajo a la derecha. Se muestran 4 s con desvanecimiento después del título grande al iniciar la escena y cada vez que el Jugador entra en un lugar distinto del anterior. Se puede mostrar desde otros scripts con `show_location()` (por ejemplo, al salir del combate).
+- `ZonaUbicacion` (`sistemas/zona_ubicacion/`): área que detecta al Jugador (capa 2) y avisa el nombre del lugar y del sector. Hay dos: «Pasillo oeste» y «Pasillo este».
 
 ## Convenciones
 
@@ -252,10 +256,12 @@ Excepciones:
 | interactuables/senal_salto | JumpSign |
 | iu/menu_pausa | PauseMenu |
 | iu/subtitulos_dialogos | DialogueSubtitles |
+| iu/titulo_sector | SectorTitle |
 | iu/titulo_ubicacion | LocationTitle |
 | niveles/pasillo_prueba | TestRoom |
 | niveles/mapa_principal | MainMap |
 | sistemas/plataforma_movil | MovingPlatform |
+| sistemas/zona_ubicacion | LocationZone |
 
 ## Licencia
 

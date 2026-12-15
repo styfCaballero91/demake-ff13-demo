@@ -1,0 +1,28 @@
+[gd_scene format=3 uid="uid://pmf1jnav7ud8"]
+
+[ext_resource type="Script" uid="uid://g1v4qwp0q55o" path="res://iu/titulo_ubicacion/titulo_ubicacion.gd" id="1_j0uja"]
+
+[node name="TituloUbicacion" type="CanvasLayer" unique_id=1193984064]
+script = ExtResource("1_j0uja")
+
+[node name="Contenedor" type="VBoxContainer" parent="." unique_id=373091586]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_right = -32.0
+offset_bottom = -32.0
+grow_horizontal = 2
+grow_vertical = 2
+alignment = 2
+
+[node name="EtiquetaTitulo" type="Label" parent="Contenedor" unique_id=1751051784]
+layout_mode = 2
+theme_override_font_sizes/font_size = 24
+text = "Pasillo oeste"
+horizontal_alignment = 2
+
+[node name="EtiquetaSubtitulo" type="Label" parent="Contenedor" unique_id=457857513]
+layout_mode = 2
+theme_override_font_sizes/font_size = 14
+text = "Sector de prueba"
+horizontal_alignment = 2

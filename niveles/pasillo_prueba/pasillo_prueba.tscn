@@ -8,6 +8,16 @@
 [ext_resource type="PackedScene" uid="uid://cddrwsbo5vobl" path="res://interactuables/senal_salto/senal_salto.tscn" id="3_s1nmh"]
 [ext_resource type="PackedScene" uid="uid://d0o3lx2sp23dw" path="res://interactuables/estacion_guardado/estacion_guardado.tscn" id="5_othk7"]
 [ext_resource type="PackedScene" uid="uid://bu4jp8bv48nx3" path="res://iu/titulo_sector/titulo_sector.tscn" id="8_ged7y"]
+[ext_resource type="PackedScene" uid="uid://pmf1jnav7ud8" path="res://iu/titulo_ubicacion/titulo_ubicacion.tscn" id="9_gjdbl"]
+[ext_resource type="PackedScene" uid="uid://3wwnb7inkxbn" path="res://sistemas/zona_ubicacion/zona_ubicacion.tscn" id="10_tfkot"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfkot"]
+resource_local_to_scene = true
+size = Vector2(640, 384)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbly6"]
+resource_local_to_scene = true
+size = Vector2(832, 384)
 
 [node name="PasilloPrueba" type="Node2D" unique_id=965386833]
 
@@ -64,4 +74,25 @@ target = NodePath("../Jugador")
 [node name="TituloSector" parent="." unique_id=466965724 instance=ExtResource("8_ged7y")]
 sector_name = "Sector de prueba"
 
+[node name="TituloUbicacion" parent="." unique_id=1193984064 node_paths=PackedStringArray("sector_title") instance=ExtResource("9_gjdbl")]
+sector_title = NodePath("../TituloSector")
+
+[node name="ZonaPasilloOeste" parent="." unique_id=1987300789 instance=ExtResource("10_tfkot")]
+position = Vector2(352, 224)
+location_name = "Pasillo oeste"
+sector_name = "Sector de prueba"
+
+[node name="FormaColision" parent="ZonaPasilloOeste" index="0" unique_id=1312742786]
+shape = SubResource("RectangleShape2D_tfkot")
+
+[node name="ZonaPasilloEste" parent="." unique_id=577284432 instance=ExtResource("10_tfkot")]
+position = Vector2(1504, 224)
+location_name = "Pasillo este"
+sector_name = "Sector de prueba"
+
+[node name="FormaColision" parent="ZonaPasilloEste" index="0" unique_id=1312742786]
+shape = SubResource("RectangleShape2D_wbly6")
+
 [editable path="Jugador"]
+[editable path="ZonaPasilloOeste"]
+[editable path="ZonaPasilloEste"]

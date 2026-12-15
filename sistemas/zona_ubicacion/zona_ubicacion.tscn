@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://3wwnb7inkxbn"]
+
+[ext_resource type="Script" uid="uid://bqpwl56wlsao7" path="res://sistemas/zona_ubicacion/zona_ubicacion.gd" id="1_rjj2f"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_abpqg"]
+resource_local_to_scene = true
+
+[node name="ZonaUbicacion" type="Area2D" unique_id=1987300789 groups=["zona_ubicacion"]]
+collision_layer = 0
+collision_mask = 2
+script = ExtResource("1_rjj2f")
+
+[node name="FormaColision" type="CollisionShape2D" parent="." unique_id=1312742786]
+shape = SubResource("RectangleShape2D_abpqg")
