@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://bm7kpcmaxb4r4"]
+
+[ext_resource type="Script" uid="uid://drt5lnm7yvsu3" path="res://iu/menu_pausa/menu_pausa.gd" id="1_jc1mp"]
+
+[node name="MenuPausa" type="CanvasLayer" unique_id=2111177769]
+process_mode = 3
+script = ExtResource("1_jc1mp")
+
+[node name="Centro" type="CenterContainer" parent="." unique_id=185576074]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="Panel" type="PanelContainer" parent="Centro" unique_id=1581250681]
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="MenuPrincipal" type="VBoxContainer" parent="Centro/Panel" unique_id=1205010855]
+layout_mode = 2
+
+[node name="BotonContinuar" type="Button" parent="Centro/Panel/MenuPrincipal" unique_id=617394732]
+layout_mode = 2
+text = "Continuar"
+
+[node name="BotonCondicion" type="Button" parent="Centro/Panel/MenuPrincipal" unique_id=380039468]
+layout_mode = 2
+text = "Condición"
+
+[node name="BotonHabilidades" type="Button" parent="Centro/Panel/MenuPrincipal" unique_id=1892473446]
+layout_mode = 2
+text = "Habilidades"
+
+[node name="BotonObjetos" type="Button" parent="Centro/Panel/MenuPrincipal" unique_id=282262095]
+layout_mode = 2
+text = "Objetos"

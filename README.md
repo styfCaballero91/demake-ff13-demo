@@ -39,6 +39,7 @@ Solo teclado.
 |---|---|
 | Moverse | W, A, S, D o flechas |
 | Interactuar | Espacio |
+| Abrir y cerrar el menú de pausa | Escape |
 
 ## Cómo ejecutar el proyecto
 
@@ -73,6 +74,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.17:** menú de pausa que se abre y se cierra con Escape, con la opción Continuar.
 - **V.0.16:** datos de los objetos con nombre y descripción, y búsqueda de un objeto por su id.
 - **V.0.15:** subtítulos de diálogo abajo a la izquierda y zona que activa un diálogo de muestra una sola vez.
 - **V.0.14:** título y subtítulo de ubicación (lugar y sector) abajo a la derecha, con zonas que los activan al cambiar de lugar.
@@ -116,6 +118,7 @@ demake-final-fantasy-xiii-demo/
 │   ├── mapa_principal/
 │   └── pasillo_prueba/
 ├── sistemas/                 Sistemas reutilizables
+│   ├── control_pausa/
 │   ├── plataforma_movil/
 │   ├── zona_dialogo/
 │   └── zona_ubicacion/
@@ -218,6 +221,8 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `SubtitulosDialogos` (`iu/subtitulos_dialogos/`): subtítulos abajo a la izquierda con el nombre de quien habla y el texto de cada línea. Las líneas avanzan solas según su duración y el juego no se detiene. Se muestran con `play_dialogue()`.
 - `Dialogue` y `DialogueLine` (`datos/dialogo.gd` y `datos/linea_dialogo.gd`): un diálogo es una lista de líneas, cada una con hablante, texto y duración. El diálogo de muestra está en `datos/dialogos/dialogo_prueba.tres`.
 - `ZonaDialogo` (`sistemas/zona_dialogo/`): área que muestra un diálogo una sola vez cuando entra el Jugador. Usa una bandera de `EstadoGlobal`, así que no se repite después de guardar y cargar. Hay una junto a la plataforma del pasillo oeste.
+- `MenuPausa` (`iu/menu_pausa/`): menú de pausa que detiene el juego mientras está abierto. Se maneja con las flechas y Espacio, y Escape lo cierra. Por ahora solo funciona la opción Continuar.
+- `ControlPausa` (`sistemas/control_pausa/`): abre el menú de pausa con Escape. No lo abre si el juego ya está en pausa, por ejemplo con el menú de guardado abierto.
 
 ## Convenciones
 
@@ -273,6 +278,7 @@ Excepciones:
 | iu/titulo_ubicacion | LocationTitle |
 | niveles/pasillo_prueba | TestRoom |
 | niveles/mapa_principal | MainMap |
+| sistemas/control_pausa | PauseController |
 | sistemas/plataforma_movil | MovingPlatform |
 | sistemas/zona_dialogo | DialogueZone |
 | sistemas/zona_ubicacion | LocationZone |

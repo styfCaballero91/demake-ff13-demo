@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bdt7xo1iu66ek"]
+
+[ext_resource type="Script" uid="uid://wantf3a0ca4i" path="res://sistemas/control_pausa/control_pausa.gd" id="1_lf1yx"]
+
+[node name="ControlPausa" type="Node" unique_id=399723381]
+script = ExtResource("1_lf1yx")

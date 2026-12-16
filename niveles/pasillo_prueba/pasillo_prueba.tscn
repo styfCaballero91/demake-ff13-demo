@@ -13,16 +13,17 @@
 [ext_resource type="PackedScene" uid="uid://dk8qe8evos80v" path="res://iu/subtitulos_dialogos/subtitulos_dialogos.tscn" id="11_wbly6"]
 [ext_resource type="PackedScene" uid="uid://h54gycg73d3q" path="res://sistemas/zona_dialogo/zona_dialogo.tscn" id="12_ln5dc"]
 [ext_resource type="Resource" uid="uid://dp21qyss133be" path="res://datos/dialogos/dialogo_prueba.tres" id="13_6duqs"]
+[ext_resource type="PackedScene" uid="uid://bdt7xo1iu66ek" path="res://sistemas/control_pausa/control_pausa.tscn" id="14_6duqs"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ln5dc"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub1nf"]
 resource_local_to_scene = true
 size = Vector2(640, 384)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_6duqs"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_7c31d"]
 resource_local_to_scene = true
 size = Vector2(832, 384)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_ub1nf"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_cnrak"]
 resource_local_to_scene = true
 size = Vector2(64, 384)
 
@@ -90,7 +91,7 @@ location_name = "Pasillo oeste"
 sector_name = "Sector de prueba"
 
 [node name="FormaColision" parent="ZonaPasilloOeste" index="0" unique_id=1312742786]
-shape = SubResource("RectangleShape2D_ln5dc")
+shape = SubResource("RectangleShape2D_ub1nf")
 
 [node name="ZonaPasilloEste" parent="." unique_id=577284432 instance=ExtResource("10_tfkot")]
 position = Vector2(1504, 224)
@@ -98,7 +99,7 @@ location_name = "Pasillo este"
 sector_name = "Sector de prueba"
 
 [node name="FormaColision" parent="ZonaPasilloEste" index="0" unique_id=1312742786]
-shape = SubResource("RectangleShape2D_6duqs")
+shape = SubResource("RectangleShape2D_7c31d")
 
 [node name="SubtitulosDialogos" parent="." unique_id=1006149826 instance=ExtResource("11_wbly6")]
 
@@ -109,7 +110,9 @@ flag_name = "dialogo_prueba_visto"
 subtitles = NodePath("../SubtitulosDialogos")
 
 [node name="FormaColision" parent="ZonaDialogoPlataforma" index="0" unique_id=1685329074]
-shape = SubResource("RectangleShape2D_ub1nf")
+shape = SubResource("RectangleShape2D_cnrak")
+
+[node name="ControlPausa" parent="." unique_id=399723381 instance=ExtResource("14_6duqs")]
 
 [editable path="Jugador"]
 [editable path="ZonaPasilloOeste"]
