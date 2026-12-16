@@ -1,5 +1,8 @@
 extends Node
 
+# Carpeta con los datos de cada objeto (un archivo por objeto, con el id como nombre)
+const ITEMS_PATH: String = "res://datos/objetos/"
+
 # Inventario del personaje: id del objeto -> cantidad
 var inventory: Dictionary = {}
 
@@ -25,6 +28,20 @@ func get_item_count(item_id: String) -> int:
 # Indica si el inventario tiene al menos una unidad del objeto
 func has_item(item_id: String) -> bool:
 	return get_item_count(item_id) > 0
+
+# Devuelve los datos del objeto (nombre y descripción) a partir de su id
+func get_item_data(item_id: String) -> Item:
+	# Busca el archivo del objeto en la carpeta de objetos
+	var path: String = ITEMS_PATH + item_id + ".tres"
+	if ResourceLoader.exists(path):
+		var item: Item = load(path) as Item
+		if item != null:
+			return item
+
+	# Si no existe el archivo, crea un objeto que usa el id como nombre
+	var fallback: Item = Item.new()
+	fallback.item_name = item_id
+	return fallback
 
 # Activa o desactiva una bandera
 func set_flag(flag_name: String, value: bool = true) -> void:

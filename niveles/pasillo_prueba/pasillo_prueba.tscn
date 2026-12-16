@@ -14,11 +14,11 @@
 [ext_resource type="PackedScene" uid="uid://h54gycg73d3q" path="res://sistemas/zona_dialogo/zona_dialogo.tscn" id="12_ln5dc"]
 [ext_resource type="Resource" uid="uid://dp21qyss133be" path="res://datos/dialogos/dialogo_prueba.tres" id="13_6duqs"]
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_tfkot"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_ln5dc"]
 resource_local_to_scene = true
 size = Vector2(640, 384)
 
-[sub_resource type="RectangleShape2D" id="RectangleShape2D_wbly6"]
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_6duqs"]
 resource_local_to_scene = true
 size = Vector2(832, 384)
 
@@ -90,7 +90,7 @@ location_name = "Pasillo oeste"
 sector_name = "Sector de prueba"
 
 [node name="FormaColision" parent="ZonaPasilloOeste" index="0" unique_id=1312742786]
-shape = SubResource("RectangleShape2D_tfkot")
+shape = SubResource("RectangleShape2D_ln5dc")
 
 [node name="ZonaPasilloEste" parent="." unique_id=577284432 instance=ExtResource("10_tfkot")]
 position = Vector2(1504, 224)
@@ -98,7 +98,7 @@ location_name = "Pasillo este"
 sector_name = "Sector de prueba"
 
 [node name="FormaColision" parent="ZonaPasilloEste" index="0" unique_id=1312742786]
-shape = SubResource("RectangleShape2D_wbly6")
+shape = SubResource("RectangleShape2D_6duqs")
 
 [node name="SubtitulosDialogos" parent="." unique_id=1006149826 instance=ExtResource("11_wbly6")]
 

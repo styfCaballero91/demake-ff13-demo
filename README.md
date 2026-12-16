@@ -73,6 +73,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.16:** datos de los objetos con nombre y descripción, y búsqueda de un objeto por su id.
 - **V.0.15:** subtítulos de diálogo abajo a la izquierda y zona que activa un diálogo de muestra una sola vez.
 - **V.0.14:** título y subtítulo de ubicación (lugar y sector) abajo a la derecha, con zonas que los activan al cambiar de lugar.
 - **V.0.13:** título grande con el nombre del sector que aparece al iniciar la escena.
@@ -98,6 +99,8 @@ demake-final-fantasy-xiii-demo/
 │   └── seguidor/
 ├── autoload/                 Scripts globales
 ├── datos/                    Datos y constantes
+│   ├── dialogos/
+│   └── objetos/
 ├── interactuables/
 │   ├── esfera_objeto/
 │   ├── estacion_control/
@@ -181,6 +184,11 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `StatusEffect` (`datos/estado_alterado.gd`): estados alterados Envenenado, Quemado y Confundido.
 - `Ability` (`datos/habilidad.gd`): habilidad con nombre y descripción. Habilidades de muestra: Ataque y Ataque circular (`datos/habilidad_ataque.tres` y `datos/habilidad_ataque_circular.tres`).
 - `EstadoGlobal` guarda los datos del Jugador en `player_data`.
+
+### Objetos
+
+- `Item` (`datos/objeto.gd`): datos de un objeto, con nombre y descripción. Cada objeto es un archivo `.tres` en `datos/objetos/` cuyo nombre es el id del objeto. Ejemplo: `objeto_prueba.tres` es la «Poción».
+- `EstadoGlobal.get_item_data(item_id)` devuelve los datos de un objeto a partir de su id. Si no existe el archivo, usa el id como nombre.
 
 ### Guardado
 

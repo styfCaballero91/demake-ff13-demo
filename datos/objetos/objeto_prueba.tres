@@ -1,0 +1,9 @@
+[gd_resource type="Resource" script_class="Item" format=3 uid="uid://b4t2u2s8bsslh"]
+
+[ext_resource type="Script" uid="uid://lqtvtmqbalo3" path="res://datos/objeto.gd" id="1_v6obo"]
+
+[resource]
+script = ExtResource("1_v6obo")
+item_name = "Poción"
+description = "Restaura un poco de salud."
+metadata/_custom_type_script = "uid://lqtvtmqbalo3"
