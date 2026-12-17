@@ -55,3 +55,12 @@ text = "Salud: 100 / 100"
 [node name="EtiquetaEstados" type="Label" parent="Centro/PanelCondicion/ContenidoCondicion" unique_id=1720704130]
 layout_mode = 2
 text = "Estados: Normal"
+
+[node name="PanelHabilidades" type="PanelContainer" parent="Centro" unique_id=2002637152]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="ContenidoHabilidades" type="VBoxContainer" parent="Centro/PanelHabilidades" unique_id=1762007836]
+layout_mode = 2
+theme_override_constants/separation = 8
