@@ -74,6 +74,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.20:** submenú Objetos del menú de pausa, con nombre, cantidad y descripción de cada objeto del inventario.
 - **V.0.19:** submenú Habilidades del menú de pausa, con nombre y descripción de cada habilidad del Jugador.
 - **V.0.18:** submenú Condición del menú de pausa, con nombre, salud y estados alterados del Jugador.
 - **V.0.17:** menú de pausa que se abre y se cierra con Escape, con la opción Continuar.
@@ -223,7 +224,7 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `SubtitulosDialogos` (`iu/subtitulos_dialogos/`): subtítulos abajo a la izquierda con el nombre de quien habla y el texto de cada línea. Las líneas avanzan solas según su duración y el juego no se detiene. Se muestran con `play_dialogue()`.
 - `Dialogue` y `DialogueLine` (`datos/dialogo.gd` y `datos/linea_dialogo.gd`): un diálogo es una lista de líneas, cada una con hablante, texto y duración. El diálogo de muestra está en `datos/dialogos/dialogo_prueba.tres`.
 - `ZonaDialogo` (`sistemas/zona_dialogo/`): área que muestra un diálogo una sola vez cuando entra el Jugador. Usa una bandera de `EstadoGlobal`, así que no se repite después de guardar y cargar. Hay una junto a la plataforma del pasillo oeste.
-- `MenuPausa` (`iu/menu_pausa/`): menú de pausa que detiene el juego mientras está abierto. Se maneja con las flechas y Espacio, y Escape lo cierra o, dentro de un submenú, vuelve al menú principal. Por ahora funcionan Continuar, Condición (nombre, salud y estados alterados del Jugador; «Normal» si no tiene ninguno) y Habilidades (nombre y descripción de cada habilidad del Jugador).
+- `MenuPausa` (`iu/menu_pausa/`): menú de pausa que detiene el juego mientras está abierto. Se maneja con las flechas y Espacio, y Escape lo cierra o, dentro de un submenú, vuelve al menú principal. Opciones: Continuar, Condición (nombre, salud y estados alterados del Jugador; «Normal» si no tiene ninguno), Habilidades (nombre y descripción de cada habilidad del Jugador) y Objetos (nombre, cantidad y descripción de cada objeto del inventario; «Sin objetos» si está vacío).
 - `ControlPausa` (`sistemas/control_pausa/`): abre el menú de pausa con Escape. No lo abre si el juego ya está en pausa, por ejemplo con el menú de guardado abierto.
 
 ## Convenciones

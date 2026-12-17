@@ -64,3 +64,12 @@ layout_mode = 2
 [node name="ContenidoHabilidades" type="VBoxContainer" parent="Centro/PanelHabilidades" unique_id=1762007836]
 layout_mode = 2
 theme_override_constants/separation = 8
+
+[node name="PanelObjetos" type="PanelContainer" parent="Centro" unique_id=1753753259]
+visible = false
+custom_minimum_size = Vector2(300, 0)
+layout_mode = 2
+
+[node name="ContenidoObjetos" type="VBoxContainer" parent="Centro/PanelObjetos" unique_id=522823602]
+layout_mode = 2
+theme_override_constants/separation = 8
