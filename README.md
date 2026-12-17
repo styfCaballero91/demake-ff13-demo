@@ -74,6 +74,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.18:** submenú Condición del menú de pausa, con nombre, salud y estados alterados del Jugador.
 - **V.0.17:** menú de pausa que se abre y se cierra con Escape, con la opción Continuar.
 - **V.0.16:** datos de los objetos con nombre y descripción, y búsqueda de un objeto por su id.
 - **V.0.15:** subtítulos de diálogo abajo a la izquierda y zona que activa un diálogo de muestra una sola vez.
@@ -183,7 +184,7 @@ La zona de interacción del jugador solo detecta la capa 4.
 
 ### Datos del personaje
 
-- `CharacterData` (`datos/datos_personaje.gd`): salud actual y máxima, estados alterados activos y habilidades del personaje.
+- `CharacterData` (`datos/datos_personaje.gd`): nombre (no se guarda en la partida), salud actual y máxima, estados alterados activos y habilidades del personaje.
 - `StatusEffect` (`datos/estado_alterado.gd`): estados alterados Envenenado, Quemado y Confundido.
 - `Ability` (`datos/habilidad.gd`): habilidad con nombre y descripción. Habilidades de muestra: Ataque y Ataque circular (`datos/habilidad_ataque.tres` y `datos/habilidad_ataque_circular.tres`).
 - `EstadoGlobal` guarda los datos del Jugador en `player_data`.
@@ -221,7 +222,7 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `SubtitulosDialogos` (`iu/subtitulos_dialogos/`): subtítulos abajo a la izquierda con el nombre de quien habla y el texto de cada línea. Las líneas avanzan solas según su duración y el juego no se detiene. Se muestran con `play_dialogue()`.
 - `Dialogue` y `DialogueLine` (`datos/dialogo.gd` y `datos/linea_dialogo.gd`): un diálogo es una lista de líneas, cada una con hablante, texto y duración. El diálogo de muestra está en `datos/dialogos/dialogo_prueba.tres`.
 - `ZonaDialogo` (`sistemas/zona_dialogo/`): área que muestra un diálogo una sola vez cuando entra el Jugador. Usa una bandera de `EstadoGlobal`, así que no se repite después de guardar y cargar. Hay una junto a la plataforma del pasillo oeste.
-- `MenuPausa` (`iu/menu_pausa/`): menú de pausa que detiene el juego mientras está abierto. Se maneja con las flechas y Espacio, y Escape lo cierra. Por ahora solo funciona la opción Continuar.
+- `MenuPausa` (`iu/menu_pausa/`): menú de pausa que detiene el juego mientras está abierto. Se maneja con las flechas y Espacio, y Escape lo cierra o, dentro de un submenú, vuelve al menú principal. Por ahora funcionan Continuar y Condición (nombre, salud y estados alterados del Jugador; «Normal» si no tiene ninguno).
 - `ControlPausa` (`sistemas/control_pausa/`): abre el menú de pausa con Escape. No lo abre si el juego ya está en pausa, por ejemplo con el menú de guardado abierto.
 
 ## Convenciones

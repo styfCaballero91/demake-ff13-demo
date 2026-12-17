@@ -35,3 +35,23 @@ text = "Habilidades"
 [node name="BotonObjetos" type="Button" parent="Centro/Panel/MenuPrincipal" unique_id=282262095]
 layout_mode = 2
 text = "Objetos"
+
+[node name="PanelCondicion" type="PanelContainer" parent="Centro" unique_id=2101026393]
+visible = false
+custom_minimum_size = Vector2(200, 0)
+layout_mode = 2
+
+[node name="ContenidoCondicion" type="VBoxContainer" parent="Centro/PanelCondicion" unique_id=94358871]
+layout_mode = 2
+
+[node name="EtiquetaNombre" type="Label" parent="Centro/PanelCondicion/ContenidoCondicion" unique_id=1424061594]
+layout_mode = 2
+text = "Jugador"
+
+[node name="EtiquetaSalud" type="Label" parent="Centro/PanelCondicion/ContenidoCondicion" unique_id=1756592866]
+layout_mode = 2
+text = "Salud: 100 / 100"
+
+[node name="EtiquetaEstados" type="Label" parent="Centro/PanelCondicion/ContenidoCondicion" unique_id=1720704130]
+layout_mode = 2
+text = "Estados: Normal"

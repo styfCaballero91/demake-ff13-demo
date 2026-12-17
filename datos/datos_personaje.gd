@@ -1,6 +1,9 @@
 class_name CharacterData
 extends Resource
 
+# Nombre del personaje (se muestra en el menú de pausa)
+var character_name: String = "Jugador"
+
 # Salud máxima del personaje (valor provisional)
 var max_health: int = 100
 
