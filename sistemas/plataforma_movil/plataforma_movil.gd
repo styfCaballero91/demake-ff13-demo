@@ -79,11 +79,18 @@ func _on_station_activated() -> void:
 	if is_moving:
 		return
 
-	# Solo parte si el jugador y el seguidor están completamente encima
+	# Solo parte si el jugador y el seguidor están completamente encima; si no, lo avisa
 	if not _is_on_platform(player) or not _is_on_platform(follower):
+		_show_message("Jugador y Seguidor deben estar sobre la plataforma")
 		return
 
 	_start_travel()
+
+func _show_message(text: String) -> void:
+	# Envía el mensaje a la pantalla si hay un nodo de mensajes en la escena
+	var screen_message: ScreenMessage = get_tree().get_first_node_in_group("mensaje_pantalla") as ScreenMessage
+	if screen_message != null:
+		screen_message.show_message(text)
 
 func _is_on_platform(body: Node2D) -> bool:
 	# Calcula la posición de los pies del personaje respecto al centro de la plataforma

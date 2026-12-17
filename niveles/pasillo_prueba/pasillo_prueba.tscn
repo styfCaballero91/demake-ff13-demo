@@ -14,6 +14,7 @@
 [ext_resource type="PackedScene" uid="uid://h54gycg73d3q" path="res://sistemas/zona_dialogo/zona_dialogo.tscn" id="12_ln5dc"]
 [ext_resource type="Resource" uid="uid://dp21qyss133be" path="res://datos/dialogos/dialogo_prueba.tres" id="13_6duqs"]
 [ext_resource type="PackedScene" uid="uid://bdt7xo1iu66ek" path="res://sistemas/control_pausa/control_pausa.tscn" id="14_6duqs"]
+[ext_resource type="PackedScene" uid="uid://cm1p3m3fix6l7" path="res://iu/mensaje_pantalla/mensaje_pantalla.tscn" id="15_ub1nf"]
 
 [sub_resource type="RectangleShape2D" id="RectangleShape2D_ub1nf"]
 resource_local_to_scene = true
@@ -113,6 +114,8 @@ subtitles = NodePath("../SubtitulosDialogos")
 shape = SubResource("RectangleShape2D_cnrak")
 
 [node name="ControlPausa" parent="." unique_id=399723381 instance=ExtResource("14_6duqs")]
+
+[node name="MensajePantalla" parent="." unique_id=1832948306 instance=ExtResource("15_ub1nf")]
 
 [editable path="Jugador"]
 [editable path="ZonaPasilloOeste"]

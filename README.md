@@ -74,6 +74,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.21:** mensajes en pantalla: aviso del objeto obtenido al usar una esfera y aviso cuando la plataforma móvil no parte.
 - **V.0.20:** submenú Objetos del menú de pausa, con nombre, cantidad y descripción de cada objeto del inventario.
 - **V.0.19:** submenú Habilidades del menú de pausa, con nombre y descripción de cada habilidad del Jugador.
 - **V.0.18:** submenú Condición del menú de pausa, con nombre, salud y estados alterados del Jugador.
@@ -112,6 +113,7 @@ demake-final-fantasy-xiii-demo/
 │   ├── estacion_guardado/
 │   └── senal_salto/
 ├── iu/
+│   ├── mensaje_pantalla/
 │   ├── menu_guardado_temporal/
 │   ├── menu_pausa/
 │   ├── subtitulos_dialogos/
@@ -213,7 +215,7 @@ La zona de interacción del jugador solo detecta la capa 4.
 ### Plataforma móvil y estación de control
 
 - La estación de control está sobre una plataforma que cruza el vacío entre las dos mitades del pasillo.
-- Al activarla con Espacio, la plataforma lleva al jugador y al seguidor de un extremo al otro. Solo parte si ambos están completamente encima.
+- Al activarla con Espacio, la plataforma lleva al jugador y al seguidor de un extremo al otro. Solo parte si ambos están completamente encima; si no, muestra un aviso en pantalla.
 - Durante el viaje el personaje no responde al teclado.
 
 ### Interfaz
@@ -226,6 +228,7 @@ La zona de interacción del jugador solo detecta la capa 4.
 - `ZonaDialogo` (`sistemas/zona_dialogo/`): área que muestra un diálogo una sola vez cuando entra el Jugador. Usa una bandera de `EstadoGlobal`, así que no se repite después de guardar y cargar. Hay una junto a la plataforma del pasillo oeste.
 - `MenuPausa` (`iu/menu_pausa/`): menú de pausa que detiene el juego mientras está abierto. Se maneja con las flechas y Espacio, y Escape lo cierra o, dentro de un submenú, vuelve al menú principal. Opciones: Continuar, Condición (nombre, salud y estados alterados del Jugador; «Normal» si no tiene ninguno), Habilidades (nombre y descripción de cada habilidad del Jugador) y Objetos (nombre, cantidad y descripción de cada objeto del inventario; «Sin objetos» si está vacío).
 - `ControlPausa` (`sistemas/control_pausa/`): abre el menú de pausa con Escape. No lo abre si el juego ya está en pausa, por ejemplo con el menú de guardado abierto.
+- `MensajePantalla` (`iu/mensaje_pantalla/`): mensaje corto arriba al centro, con aparición y desvanecimiento (3 s visible). Un mensaje nuevo reemplaza al anterior. Se muestra con `show_message()`. Lo usan las esferas («Obtuviste: ...») y la plataforma móvil cuando no parte porque falta el Jugador o el Seguidor.
 
 ## Convenciones
 
@@ -275,6 +278,7 @@ Excepciones:
 | interactuables/estacion_control | ControlStation |
 | interactuables/estacion_guardado | SaveStation |
 | interactuables/senal_salto | JumpSign |
+| iu/mensaje_pantalla | ScreenMessage |
 | iu/menu_pausa | PauseMenu |
 | iu/subtitulos_dialogos | DialogueSubtitles |
 | iu/titulo_sector | SectorTitle |

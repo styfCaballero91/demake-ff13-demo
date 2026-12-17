@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://cm1p3m3fix6l7"]
+
+[ext_resource type="Script" uid="uid://d2t0wvjajyasx" path="res://iu/mensaje_pantalla/mensaje_pantalla.gd" id="1_w8x7a"]
+
+[node name="MensajePantalla" type="CanvasLayer" unique_id=1832948306]
+script = ExtResource("1_w8x7a")
+
+[node name="EtiquetaMensaje" type="Label" parent="." unique_id=861018088]
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_top = 24.0
+offset_bottom = -296.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_font_sizes/font_size = 18
+text = "Mensaje de prueba"
+horizontal_alignment = 1
+vertical_alignment = 1
