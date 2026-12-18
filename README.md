@@ -47,7 +47,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 1. Clona el repositorio:
    ```
-   git clone https://github.com/<usuario>/demake-ff13-demo.git
+      git clone https://github.com/styfCaballero91/demake-ff13-demo.git
    ```
 2. Abre Godot, elige **Importar** y selecciona el archivo `project.godot`.
 3. Abre la escena `niveles/pasillo_prueba/pasillo_prueba.tscn`.
@@ -63,7 +63,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 - [x] 4. Interacción base y estado global
 - [x] 5. Objetos interactivos
 - [x] 6. Datos del personaje y guardado
-- [ ] 7. Interfaz
+- [x] 7. Interfaz
 - [ ] 8. Sucesos en segundo plano
 - [ ] 9. Prueba integrada del pasillo (Hito 1: test room completa)
 
@@ -74,6 +74,7 @@ Requisito: [Godot](https://godotengine.org/) 4.7.2.
 
 ## Versiones
 
+- **V.0.22:** README actualizado: hoja de ruta, tabla de equivalencias de entidades y enlace de clonación.
 - **V.0.21:** mensajes en pantalla: aviso del objeto obtenido al usar una esfera y aviso cuando la plataforma móvil no parte.
 - **V.0.20:** submenú Objetos del menú de pausa, con nombre, cantidad y descripción de cada objeto del inventario.
 - **V.0.19:** submenú Habilidades del menú de pausa, con nombre y descripción de cada habilidad del Jugador.
@@ -270,7 +271,7 @@ Excepciones:
 
 ### Equivalencias de entidades
 
-| Carpeta | class_name |
+| Carpeta o archivo | class_name |
 |---|---|
 | actores/jugador | Player |
 | actores/seguidor | Follower |
@@ -289,6 +290,15 @@ Excepciones:
 | sistemas/plataforma_movil | MovingPlatform |
 | sistemas/zona_dialogo | DialogueZone |
 | sistemas/zona_ubicacion | LocationZone |
+| datos/estado_alterado.gd | StatusEffect |
+| datos/habilidad.gd | Ability |
+| datos/datos_personaje.gd | CharacterData |
+| datos/objeto.gd | Item |
+| datos/dialogo.gd | Dialogue |
+| datos/linea_dialogo.gd | DialogueLine |
+| interactuables/interactuable.gd | Interactable |
+| autoload/estado_global.gd | EstadoGlobal (Autoload, sin class_name) |
+| autoload/sistema_guardado.gd | SistemaGuardado (Autoload, sin class_name) |
 
 ## Licencia
 
